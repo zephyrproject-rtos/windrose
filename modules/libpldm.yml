@@ -6,13 +6,21 @@ title: libpldm
 summary: >-
   C library for encoding and decoding Platform Level Data Model (PLDM) messages.
 description: |
-  libpldm is developed by the OpenBMC project and implements the message formats of the
-  DMTF PLDM protocol for platform inventory, monitoring, control and firmware updates.
-  It is designed to work without OpenBMC dependencies.
+  libpldm is developed by the [OpenBMC project](https://github.com/openbmc) and encodes
+  and decodes messages for the [DMTF](https://www.dmtf.org/)
+  [Platform Level Data Model
+  (PLDM) protocol](https://dmtf.org/sites/default/files/standards/documents/DSP0240_1.2.1.pdf).
+  PLDM provides access to low-level platform inventory, monitoring, control, events,
+  and data and parameter transfers. The library can also be used outside OpenBMC.
 
   The Zephyr module provides the message encoding and decoding APIs, including the base,
-  BIOS, firmware update, FRU and platform types. Enable `CONFIG_PLDM` to use the library.
-  The Linux-specific transport and instance database are not included in the Zephyr build.
+  BIOS, firmware update, FRU and platform types. The Linux-specific transport and instance
+  database are not included in the Zephyr build.
+
+  Add the project to your workspace's `west.yml` or install the generated submanifest
+  (for example `zephyr/submanifests/libpldm.yaml`), then run `west update`.
+  Enable `CONFIG_PLDM=y` in your application's `prj.conf`. The library headers can then
+  be included, for example `#include <libpldm/base.h>`.
 category: device-mgmt
 license: Apache-2.0
 maintainers:
