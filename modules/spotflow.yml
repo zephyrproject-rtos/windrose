@@ -1,0 +1,48 @@
+# SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+name: spotflow
+title: Spotflow Device SDK
+summary: >-
+  Collect logs, metrics and crash dumps from Zephyr devices and deploy firmware updates with the Spotflow platform.
+description: |
+  The [Spotflow platform](https://spotflow.io/) provides dashboards, alerts, crash analysis,
+  vulnerability detection and over-the-air (OTA) firmware updates. The Device SDK integrates
+  with Zephyr's logging and core dump subsystems to send device telemetry. Logs and metrics
+  can travel over MQTT or via a BLE gateway; crash dumps use MQTT.
+
+  The SDK also supports OTA updates with MCUboot or application-defined update handlers
+  for connected external MCUs.
+
+  To use the SDK, create an account and obtain an ingest key from the
+  [Spotflow web application](https://app.spotflow.io/). Ensure the device has Internet
+  connectivity for direct MQTT operation, then add these settings to the application's
+  `prj.conf`:
+
+  - `CONFIG_LOG=y`
+  - `CONFIG_SPOTFLOW=y`
+  - `CONFIG_SPOTFLOW_DEVICE_ID="zephyr-device-001"`
+  - `CONFIG_SPOTFLOW_INGEST_KEY="<your-ingest-key>"`
+
+  Replace the device ID with a unique identifier and use your own ingest key. Standard
+  Zephyr logging macros, such as `LOG_INF()`, then send logs to Spotflow.
+  See the [Zephyr quickstart](https://docs.spotflow.io/quickstart/zephyr) for a complete sample
+  setup and the [Spotflow documentation](https://docs.spotflow.io/) for metrics, crash
+  reports, configuration and OTA updates.
+
+  The SDK uses the Business Source License 1.1 with an additional use grant
+  specific to the Spotflow platform. See the linked license for its terms.
+category: device-mgmt
+keywords: [observability, fleet]
+license: LicenseRef-Spotflow-BUSL-1.1
+maintainers:
+  - github: spotflow-io
+links:
+  repository: https://github.com/spotflow-io/device-sdk
+  documentation: https://docs.spotflow.io/quickstart/zephyr
+  homepage: https://spotflow.io/
+  examples: https://github.com/spotflow-io/device-sdk/tree/v1.0.0/zephyr/samples
+  license: https://github.com/spotflow-io/device-sdk/blob/v1.0.0/LICENSE.MD
+west:
+  revision: v1.0.0
+  path: modules/lib/spotflow
