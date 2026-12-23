@@ -48,7 +48,9 @@ jobs:
         env:
           BASE_URL: ${{ steps.pages.outputs.base_url }}
           REPOSITORY: ${{ github.server_url }}/${{ github.repository }}
-        run: python scripts/build_site.py --base-url "$BASE_URL" --repository "$REPOSITORY"
+        # Pages may report HTTP while the custom domain certificate is being provisioned.
+        # Publish HTTPS URLs regardless, without affecting local HTTP previews.
+        run: python scripts/build_site.py --base-url "${BASE_URL/#http:/https:}" --repository "$REPOSITORY"
 
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:

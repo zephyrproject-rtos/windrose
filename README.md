@@ -33,7 +33,7 @@ When the workspace manifest is Zephyr's `west.yml` (`west config manifest.path` 
 which imports every file in `zephyr/submanifests/`, run from the workspace root:
 
 ```shell
-curl -fsSL https://zephyrproject-rtos.github.io/windrose/m/zenoh-pico.yaml \
+curl -fsSL https://windrose.zephyrproject.org/m/zenoh-pico.yaml \
      -o zephyr/submanifests/zenoh-pico.yaml
 west update zenoh-pico
 ```
