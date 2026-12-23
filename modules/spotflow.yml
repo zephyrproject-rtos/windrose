@@ -20,7 +20,7 @@ category: device-mgmt
 keywords: [observability, fleet]
 license: LicenseRef-Spotflow-BUSL-1.1
 maintainers:
-  - github: roberthusak
+  - github: spotflow-io
 links:
   repository: https://github.com/spotflow-io/device-sdk
   documentation: https://docs.spotflow.io/quickstart/zephyr
