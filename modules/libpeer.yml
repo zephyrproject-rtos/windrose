@@ -1,0 +1,34 @@
+# SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+name: libpeer
+title: libpeer
+summary: >-
+  WebRTC library in C for peer-to-peer communication between embedded devices and web browsers.
+description: |
+  libpeer is a lightweight, OS-agnostic WebRTC library for embedded devices. It enables
+  secure peer-to-peer communication with WebRTC-compliant clients such as web browsers,
+  without extra client-side configuration. The Zephyr integration currently supports
+  WebRTC data channels.
+
+  After adding the module and running `west update`, enable `CONFIG_LIBPEER=y`
+  in the application's `prj.conf` and configure the required networking and library
+  settings (MQTT, PSA and Mbed TLS). See the
+  [WebRTC data channel sample](https://github.com/r-c-n/libpeer/tree/zephyr/zephyr/samples/webrtc_datachannel)
+  (`zephyr/samples/webrtc_datachannel`) for a working reference configuration.
+  The Zephyr branch requires the cJSON submodule, included in the generated manifest.
+
+  The library is MIT licensed; the Zephyr build integration uses Apache-2.0.
+category: communication
+license: MIT AND Apache-2.0
+maintainers:
+  - github: r-c-n
+links:
+  repository: https://github.com/r-c-n/libpeer
+  documentation: https://docs.zephyrproject.org/latest/develop/manifest/external/libpeer.html
+  examples: https://github.com/r-c-n/libpeer/tree/zephyr/zephyr/samples/webrtc_datachannel
+west:
+  revision: zephyr
+  path: modules/lib/libpeer
+  submodules:
+    - path: third_party/cJSON
