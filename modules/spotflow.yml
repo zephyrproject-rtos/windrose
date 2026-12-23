@@ -1,0 +1,32 @@
+# SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+name: spotflow
+title: Spotflow Device SDK
+summary: >-
+  Collect logs, metrics and crash dumps from Zephyr devices and deploy firmware updates with the Spotflow platform.
+description: |
+  The Spotflow Device SDK integrates with Zephyr's logging and core dump
+  subsystems to send device telemetry to the Spotflow platform. Logs and
+  metrics can travel over MQTT or via a BLE gateway; crash dumps use MQTT.
+
+  The SDK also supports over-the-air (OTA) firmware updates with MCUboot or
+  application-defined update handlers for connected devices. A Spotflow
+  account and ingest key are required.
+
+  The SDK uses the Business Source License 1.1 with an additional use grant
+  specific to the Spotflow platform. See the linked license for its terms.
+category: device-mgmt
+keywords: [observability, fleet]
+license: LicenseRef-Spotflow-BUSL-1.1
+maintainers:
+  - github: roberthusak
+links:
+  repository: https://github.com/spotflow-io/device-sdk
+  documentation: https://docs.spotflow.io/quickstart/zephyr
+  homepage: https://spotflow.io/
+  examples: https://github.com/spotflow-io/device-sdk/tree/v1.0.0/zephyr/samples
+  license: https://github.com/spotflow-io/device-sdk/blob/v1.0.0/LICENSE.MD
+west:
+  revision: v1.0.0
+  path: modules/lib/spotflow
