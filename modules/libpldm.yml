@@ -1,0 +1,25 @@
+# SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+name: libpldm
+title: libpldm
+summary: >-
+  C library for encoding and decoding Platform Level Data Model (PLDM) messages.
+description: |
+  libpldm is developed by the OpenBMC project and implements the message formats of the
+  DMTF PLDM protocol for platform inventory, monitoring, control and firmware updates.
+  It is designed to work without OpenBMC dependencies.
+
+  The Zephyr module provides the message encoding and decoding APIs, including the base,
+  BIOS, firmware update, FRU and platform types. Enable `CONFIG_PLDM` to use the library.
+  The Linux-specific transport and instance database are not included in the Zephyr build.
+category: device-mgmt
+license: Apache-2.0
+maintainers:
+  - github: edersondisouza
+links:
+  repository: https://github.com/openbmc/libpldm
+  documentation: https://docs.zephyrproject.org/latest/develop/manifest/external/libpldm.html
+west:
+  revision: v0.19.0
+  path: modules/lib/libpldm
